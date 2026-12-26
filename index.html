@@ -6,13 +6,13 @@
 --libre:light-dark(var(--ancre),color-mix(in srgb,var(--ancre) 45%,#fff));--divise:light-dark(var(--troisieme),color-mix(in srgb,var(--troisieme) 60%,#fff));
 --absent:var(--vif);--tutelle:light-dark(#767676,#a8a8a8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:68px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--papier);color:var(--encre);font:18px/1.55 var(--police-texte);overflow-x:clip}
 h1,h2,h3,p,ol,ul{margin:0}h1,h2{font-family:var(--police-titre);font-weight:800;line-height:1.1;text-wrap:balance}a{color:var(--fort)}
-section>p,.devant p,.ep p{margin:0 0 14px}
+section>p,.pli>div>p{margin:0 0 14px}.pli>div>p:last-child{margin-bottom:0}
 .bouton{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 22px;border:0;border-radius:6px;background:var(--signal);color:#fff;font:700 18px var(--police-texte);text-decoration:none;cursor:pointer}
 .second{background:var(--ancre)}.bouton:disabled{opacity:.6;cursor:default}
-a:focus-visible,.bouton:focus-visible,summary:focus-visible{outline:3px solid var(--vif);outline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--vif);outline-offset:3px}.menu :focus-visible{outline-offset:-3px}
 .actions{margin:18px 0}
 header{background:var(--ancre);color:#fff}header>div{max-width:1040px;margin:auto;padding:32px 20px;display:grid;gap:26px}
 header h1{font-size:clamp(34px,8.6vw,52px)}header p{margin:12px 0 0}header .actions{margin:20px 0}header a:not(.bouton){color:#fff}.chapeau{font-size:20px}
@@ -21,6 +21,17 @@ header h1{font-size:clamp(34px,8.6vw,52px)}header p{margin:12px 0 0}header .acti
 .plan circle{fill:var(--signal);stroke:#fff;stroke-width:2}.plan .depart{fill:#fff}
 .trajet{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:1 7;stroke-linecap:round;stroke-linejoin:round}
 .eau{fill:none;stroke:color-mix(in srgb,var(--ancre) 62%,#8fd0ff);stroke-width:30;stroke-linejoin:round;stroke-linecap:round}
+/* Menu : reste en haut de l'écran pendant la lecture */
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;margin:-5px 6px 0 auto;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+details[open]>summary::after{margin-top:5px;transform:rotate(225deg)}
+.menu{position:sticky;top:0;z-index:5;background:var(--papier);border-bottom:1px solid var(--trait)}
+.menu details{max-width:700px;margin:auto;position:relative}.menu summary{min-height:54px;padding:0 20px;font-weight:700}
+#ici{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu ul{position:absolute;inset:100% 0 auto;list-style:none;margin:0;padding:6px 0;max-height:calc(100vh - 54px);max-height:calc(100dvh - 54px);overflow:auto;overscroll-behavior:contain;background:var(--papier);border:solid var(--trait);border-width:1px 0;box-shadow:0 14px 24px rgb(0 0 0/.18)}
+.menu a{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 20px;color:inherit;text-decoration:none;line-height:1.25}
+.menu a>b,.menu a>i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:16px}.menu a>b{background:var(--ancre);color:#fff}
+.menu [aria-current]{background:var(--doux);font-weight:700}
 main{max-width:700px;margin:auto;padding:0 20px 56px}
 #histoire,.etape{padding:38px 0;border-bottom:1px solid var(--trait)}#histoire>h2{font-size:32px;margin-bottom:18px}
 audio{display:block;width:100%;height:50px;margin:0 0 8px}.garder{font-size:16px;margin:0 0 18px}.garder a{display:inline-block;padding:6px 0}
@@ -35,7 +46,8 @@ audio{display:block;width:100%;height:50px;margin:0 0 8px}.garder{font-size:16px
 .frise .absent path{fill:none;stroke:var(--c);stroke-width:2.5;stroke-dasharray:6 5;vector-effect:non-scaling-stroke}
 .frise>li>div{padding:16px 0 18px}.frise .an{font-weight:700;color:var(--c);font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}.frise .an span{font-size:17px;font-weight:400}
 .frise h3{font:800 23px/1.15 var(--police-titre);margin:4px 0 6px}
-.frise ul{list-style:none;padding:0;margin:10px 0 0;font-size:16px;line-height:1.4}.frise ul li{padding:6px 0;border-top:1px solid var(--trait)}
+.dates{margin-top:8px;font-size:16px;line-height:1.4;border-top:1px solid var(--trait)}.dates>summary{min-height:46px;font-weight:700;font-variant-numeric:tabular-nums}
+.frise ul{list-style:none;padding:0}.frise ul li{padding:6px 0;border-top:1px solid var(--trait)}
 .frise ul a{white-space:nowrap}
 .unie>li:nth-child(even) path{opacity:.6}
 /* Étapes */
@@ -44,14 +56,17 @@ audio{display:block;width:100%;height:50px;margin:0 0 8px}.garder{font-size:16px
 .fil{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px;align-items:center;margin:16px 0 0;color:inherit;text-decoration:none}
 .fil i{flex:1 0 7%}.fil i:last-of-type{margin-bottom:0}.fil small{flex:0 0 49%;font-size:15px}.fil small:last-child{text-align:right}
 .fil i{background:var(--c);opacity:.2}.fil .t0{height:7px}.fil .t1{height:14px}.fil .t2{height:24px}.fil .t3{height:36px}.fil .vu{opacity:1}
-.ep{border-left:8px solid var(--c);padding:2px 0 4px 16px;margin:26px 0 0}.ep.meme{margin-top:0;padding-top:12px}
+.pli>summary{min-height:50px}.pli>summary h3{font-size:20px;line-height:1.2}.devant{margin-top:10px}
+.tout{margin:14px 0 0!important}.tout button{min-height:46px;padding:6px 18px;border:2px solid var(--fort);border-radius:6px;background:none;color:var(--fort);font:700 17px var(--police-texte);cursor:pointer}
+.ep{border-left:8px solid var(--c);padding:0 0 0 16px;margin:14px 0 0}.ep.meme{margin-top:0}.ep>div{padding:4px 0 14px}
+.ep>summary{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:8px 0}.ep>summary::after{grid-area:1/2/span 2}
+.extrait{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;opacity:.8}.ep[open] .extrait{display:none}
 .ep.absent{border-left-style:dashed}
-.ep h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0 0 8px;font-size:20px;line-height:1.2}.ep h3 b{font-size:24px;color:var(--c);font-variant-numeric:tabular-nums}.ep.meme h3 b{font-size:20px}
-.ep p:last-child{margin-bottom:0}
+.ep h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}.ep h3 b{font-size:24px;color:var(--c);font-variant-numeric:tabular-nums}.ep.meme h3 b{font-size:20px}
 .retenir{font:700 21px/1.4 var(--police-titre);margin:28px 0 18px!important}.retenir strong{color:var(--vif)}
-.info{background:var(--doux);padding:12px 15px;margin:8px 0 0!important;border-radius:6px}.pause{border:2px solid var(--trait);padding:12px 15px;margin:8px 0 0;border-radius:6px}.pause p+p{margin-top:4px}#veille{margin:14px 0 24px!important}.panne{color:var(--vif)}
-details{margin-top:28px;font-size:17px}summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}details ul{padding-left:20px;margin-top:14px}details li{margin:6px 0;overflow-wrap:anywhere}
+.info{background:var(--doux);padding:12px 15px;margin:8px 0 0!important;border-radius:6px}details.info{padding:4px 15px}.info>div{padding-bottom:10px}.pause{border:2px solid var(--trait);padding:12px 15px;margin:8px 0 0;border-radius:6px}.pause p+p{margin-top:4px}#veille{margin:14px 0 24px!important}.panne{color:var(--vif)}
+.sources{margin-top:28px;font-size:17px}.sources h2{font-size:20px}.sources ul{padding-left:20px;margin-top:14px}.sources li{margin:6px 0;overflow-wrap:anywhere}
 @media(min-width:760px){header>div{grid-template-columns:1fr 1fr;align-items:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.actions,audio,.garder,#etat,#veille{display:none}}
+@media print{.menu,.tout,.actions,audio,.garder,#etat,#veille{display:none}}
 </style></head><body><header><div><h1>Balades audioguidées</h1></div></header><main><section id="histoire"><ul><li><a href="cracovie-kazimierz/">Balade Kazimierz et Podgórze</a></li></ul></section></main></body></html>
